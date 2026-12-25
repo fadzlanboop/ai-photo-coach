@@ -23,6 +23,10 @@ jobs:
           if [ ! -d "android" ]; then
             npx expo prebuild --platform android --non-interactive
           fi
+      - name: Fix Gradle Version Compatibility
+        run: |
+          sed -i 's/gradle-9\.[0-9.]*-bin\.zip/gradle-8.13-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
+          sed -i 's/gradle-9\.[0-9.]*-all\.zip/gradle-8.13-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties
       - name: Build Debug APK
         run: |
           cd android
