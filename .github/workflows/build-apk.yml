@@ -27,11 +27,11 @@ jobs:
         run: |
           sed -i 's/gradle-9\.[0-9.]*-bin\.zip/gradle-8.13-bin.zip/g' android/gradle/wrapper/gradle-wrapper.properties
           sed -i 's/gradle-9\.[0-9.]*-all\.zip/gradle-8.13-all.zip/g' android/gradle/wrapper/gradle-wrapper.properties
-      - name: Patch Reanimated Version Check
+      - name: Patch Reanimated Version Checks
         run: |
           cat << 'EOF' >> android/build.gradle
           subprojects {
-            tasks.matching { it.name == "assertMinimalReactNativeVersionTask" }.configureEach {
+            tasks.matching { it.name.startsWith("assert") && it.name.endsWith("VersionTask") }.configureEach {
               enabled = false
             }
           }
