@@ -18,6 +18,13 @@ jobs:
         run: corepack enable
       - name: Install Dependencies
         run: yarn install
+      - name: Fix NitroModules ReactProp.hpp
+        run: |
+          mkdir -p node_modules/react-native-nitro-modules/cpp/views
+          if [ ! -f node_modules/react-native-nitro-modules/cpp/views/ReactProp.hpp ]; then
+            echo "#pragma once" > node_modules/react-native-nitro-modules/cpp/views/ReactProp.hpp
+            echo "namespace margelo::nitro { template <typename T> using ReactProp = T; }" >> node_modules/react-native-nitro-modules/cpp/views/ReactProp.hpp
+          fi
       - name: Prebuild Android
         run: |
           if [ ! -d "android" ]; then
